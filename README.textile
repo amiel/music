@@ -38,3 +38,12 @@ the chords.
 The whole page (four transpositions plus the 12-bar grid) is generated from a
 single pitch at the top of the file, so @concertTonic = d'@ can be changed to
 reprint the entire sheet in any key.
+
+
+h3. Alto Trombone Exercises
+
+Practice lines for a beginning E-flat alto trombone player, one exercise per
+line, written at concert pitch in bass clef.  Slide positions are printed
+under every note, worked out automatically from the alto's E-flat overtone
+series (see @_positions.ly@); write a number on a note to ask for an
+alternate position.  Set @exerciseClef = "alto"@ to reprint it in alto clef.
