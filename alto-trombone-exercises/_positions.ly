@@ -42,8 +42,28 @@
    (any (lambda (a) (music-is-of-type? a 'tie-event))
         (ly:music-property note 'articulations)))
 
+%% Set by the sheet that includes this file; #f prints the same music
+%% with no numbers at all (hand-written alternates are dropped too).
+#(define show-positions #t)
+
+#(define (strip-positions! music)
+   (for-some-music
+    (lambda (m)
+      (if (music-is-of-type? m 'note-event)
+          (begin
+            (ly:music-set-property!
+             m 'articulations
+             (remove (lambda (a) (music-is-of-type? a 'fingering-event))
+                     (ly:music-property m 'articulations)))
+            #t)
+          #f))
+    music)
+   music)
+
 withPositions =
 #(define-music-function (music) (ly:music?)
+   (if (not show-positions)
+       (strip-positions! music)
    (let ((tied-in #f))
      (for-some-music
       (lambda (m)
@@ -58,7 +78,7 @@ withPositions =
               #t)
             #f))
       music)
-     music))
+     music)))
 
 %% Positions sit in an even row under the staff, like a line of tab,
 %% instead of bobbing up and down with the noteheads.

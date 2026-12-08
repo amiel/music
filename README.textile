@@ -46,4 +46,6 @@ Practice lines for a beginning E-flat alto trombone player, one exercise per
 line, written at concert pitch in bass clef.  Slide positions are printed
 under every note, worked out automatically from the alto's E-flat overtone
 series (see @_positions.ly@); write a number on a note to ask for an
-alternate position.  Set @exerciseClef = "alto"@ to reprint it in alto clef.
+alternate position.  The PDF's second page has the same exercises with
+no position numbers, so the two print back to back.  Set
+@exerciseClef = "alto"@ to reprint them in alto clef.

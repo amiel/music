@@ -2,7 +2,8 @@
 
 .DEFAULT: alto-trombone-exercises.pdf
 
-alto-trombone-exercises.pdf: alto-trombone-exercises.ly _positions.ly
+# both pages, with and without positions, for printing back to back
+alto-trombone-exercises.pdf: alto-trombone-exercises.ly _exercises.ly _positions.ly
 	lilypond alto-trombone-exercises.ly
 
 watch:
